@@ -316,12 +316,12 @@ Config(
                 jump: Diagonals,
                 direction: FromKeystrokes,
             )),
-            keymaps: (
+            keymaps: Some((
                 actions: Some({
                     "<BS>": MoveCursorBackInsertChar(ch: ' '),
                     "": InsertCharMoveCursor(ch: FromKeystrokes),
                 }),
-            ),
+            )),
         ),
         ("I"): (
             handler: Action,
@@ -330,25 +330,22 @@ Config(
                 jump: NoJump,
                 direction: FromKeystrokes,
             )),
-            keymaps: ( ),
         ),
         ("c"): (
             handler: Command,
             base_keymaps: [],
             on_enter: Some(InitCommandLine( )),
-            keymaps: ( ),
         ),
         ("p"): (
             handler: ColorPicker,
             base_keymaps: [],
             on_enter: Some(InitColorPicker(target: FromKeystrokes)),
-            keymaps: ( ),
         ),
         ("v"): (
             handler: Action,
             base_keymaps: [("n")],
             on_enter: Some(InitVisualRect( )),
-            keymaps: (
+            keymaps: Some((
                 actions: Some({
                     "o": VisualRectSwapCorners( ),
                     "<Enter>": Batch([
@@ -361,13 +358,13 @@ Config(
                         return_to_standard_mode: true,
                     ),
                 }),
-            ),
+            )),
         ),
         ("L"): (
             handler: Action,
             base_keymaps: [("n")],
             on_enter: Some(LineDrawingStartNewLine( )),
-            keymaps: (
+            keymaps: Some((
                 actions: Some({
                     " ": LineDrawingStartNewLine( ),
                     "<Enter>": Batch([
@@ -385,12 +382,12 @@ Config(
                         MoveCursor(motion: FromKeystrokes),
                     ],
                 }),
-            ),
+            )),
         ),
         ("n"): (
             handler: Action,
             base_keymaps: [("base")],
-            keymaps: (
+            keymaps: Some((
                 actions: Some({
                     ":": ChangeMode(mode: "c"),
                     "i": ChangeMode(mode: "i"), 
@@ -460,12 +457,12 @@ Config(
                     "U": Redo( ),
                     "@": MacroExecute(slot: FromKeystrokes),
                 }),
-            ),
+            )),
         ),
         ("base"): (
             handler: Action,
             base_keymaps: [],
-            keymaps: (
+            keymaps: Some((
                 actions: Some({
                     "<C-c>": ChangeMode(mode: "n"),
                     "<C-k>": ChangeMode(mode: "n"),
@@ -683,7 +680,7 @@ Config(
                 yank_slot_specifications: Some({
                     "": Specific(FromKeystrokes),
                 }),
-            ),
+            )),
         ),
     },
 )
