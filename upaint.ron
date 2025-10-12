@@ -10,10 +10,10 @@ Config(
     message_popup_suppress_keystroke: true,
 
     // Sets "n" as standard input mode
-    input_mode_standard: InputMode("n"),
+    input_mode_standard: "n",
 
     // Sets input mode to "n" at launch
-    input_mode_initial: InputMode("n"),
+    input_mode_initial: "n",
 
     // Row/column numbers
     numbers: (
@@ -309,43 +309,41 @@ Config(
     color_theme: "basic",
 
     input_mode: {
-        ("i"): (
+        "i": (
             handler: Action,
-            extends: [("n")],
-            on_enter: Some(SetCursorPositionIterator(
+            extends: ["n"],
+            on_enter: SetCursorPositionIterator(
                 jump: Diagonals,
                 direction: FromKeystrokes,
-            )),
-            keymaps: Some((
+            ),
+            keymaps: (
                 actions: Some({
                     "<BS>": MoveCursorBackInsertChar(ch: ' '),
                     "": InsertCharMoveCursor(ch: FromKeystrokes),
                 }),
-            )),
+            ),
         ),
-        ("I"): (
+        "I": (
             handler: Action,
-            extends: [("i")],
-            on_enter: Some(SetCursorPositionIterator(
+            extends: ["i"],
+            on_enter: SetCursorPositionIterator(
                 jump: NoJump,
                 direction: FromKeystrokes,
-            )),
+            ),
         ),
-        ("c"): (
+        "c": (
             handler: Command,
-            extends: [],
-            on_enter: Some(InitCommandLine( )),
+            on_enter: InitCommandLine( ),
         ),
-        ("p"): (
+        "p": (
             handler: ColorPicker,
-            extends: [],
-            on_enter: Some(InitColorPicker(target: FromKeystrokes)),
+            on_enter: InitColorPicker(target: FromKeystrokes),
         ),
-        ("v"): (
+        "v": (
             handler: Action,
-            extends: [("n")],
-            on_enter: Some(InitVisualRect( )),
-            keymaps: Some((
+            extends: ["n"],
+            on_enter: InitVisualRect( ),
+            keymaps:(
                 actions: Some({
                     "o": VisualRectSwapCorners( ),
                     "<Enter>": Batch([
@@ -358,13 +356,13 @@ Config(
                         return_to_standard_mode: true,
                     ),
                 }),
-            )),
+            ),
         ),
-        ("L"): (
+        "L": (
             handler: Action,
-            extends: [("n")],
-            on_enter: Some(LineDrawingStartNewLine( )),
-            keymaps: Some((
+            extends: ["n"],
+            on_enter: LineDrawingStartNewLine( ),
+            keymaps: (
                 actions: Some({
                     " ": LineDrawingStartNewLine( ),
                     "<Enter>": Batch([
@@ -382,12 +380,12 @@ Config(
                         MoveCursor(motion: FromKeystrokes),
                     ],
                 }),
-            )),
+            ),
         ),
-        ("n"): (
+        "n": (
             handler: Action,
-            extends: [("base")],
-            keymaps: Some((
+            extends: ["base"],
+            keymaps: (
                 actions: Some({
                     ":": ChangeMode(mode: "c"),
                     "i": ChangeMode(mode: "i"), 
@@ -457,12 +455,11 @@ Config(
                     "U": Redo( ),
                     "@": MacroExecute(slot: FromKeystrokes),
                 }),
-            )),
+            ),
         ),
-        ("base"): (
+        "base": (
             handler: Action,
-            extends: [],
-            keymaps: Some((
+            keymaps: (
                 actions: Some({
                     "<C-c>": ChangeMode(mode: "n"),
                     "<C-k>": ChangeMode(mode: "n"),
@@ -680,7 +677,7 @@ Config(
                 yank_slot_specifications: Some({
                     "": Specific(FromKeystrokes),
                 }),
-            )),
+            ),
         ),
     },
 )
